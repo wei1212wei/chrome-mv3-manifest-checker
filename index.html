@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
+  <title>Chrome Web Store Manifest V3 Rejection &amp; Yellow Argon Checker (Free, 100% Local)</title>
+  <meta name="description" content="Free client-side Chrome Web Store Manifest V3 validator: paste your manifest.json to catch Yellow Argon unused permissions, broad host_permissions, and CSP hazards instantly. Generates copyable CWS Privacy Practices justifications and a clean fixed manifest." />
+  <link rel="canonical" href="https://wei1212wei.github.io/chrome-mv3-manifest-checker/" />
+  <meta property="og:title" content="Chrome Web Store Manifest V3 Rejection &amp; Yellow Argon Checker (100% Local)" />
+  <meta property="og:description" content="Catch Chrome Web Store MV3 rejections before uploading your ZIP. Generates copy-paste Privacy Practices justifications and auto-cleaned manifest.json locally." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wei1212wei.github.io/chrome-mv3-manifest-checker/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Chrome Web Store Manifest V3 Rejection & Yellow Argon Checker",
+    "url": "https://wei1212wei.github.io/chrome-mv3-manifest-checker/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --card:#111c30; --ink:#f8fafc; --muted:#94a3b8; --border:#233554; --teal:#2dd4bf; --amber:#fbbf24; --red:#f87171; --green:#4ade80; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .topbar { background:#060a14; border-bottom:1px solid var(--border); padding:9px 16px; font-size:13px; }
+    .topbar-inner { max-width:1160px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:center; }
+    .topbar a { color:#cbd5e1; text-decoration:none; font-weight:600; margin-right:12px; }
+    .topbar a:hover, .topbar a.active { color:var(--teal); }
+    .wrap { max-width:1160px; margin:0 auto; padding:22px 16px 56px; }
+    .hero { background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%); border:1px solid #1e3a5f; border-radius:16px; padding:24px; margin-bottom:20px; }
+    .hero h1 { margin:0 0 8px; font-size:clamp(22px,3vw,30px); }
+    .hero p { margin:0 0 12px; color:#ccfbf1; font-size:15px; }
+    .badges { display:flex; flex-wrap:wrap; gap:8px; }
+    .badge { font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
+    .card h2 { margin:0 0 10px; font-size:16.5px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    textarea { width:100%; min-height:320px; background:#090f1c; color:#e2e8f0; border:1px solid #334155; border-radius:10px; padding:12px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; line-height:1.5; resize:vertical; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:9px; border:1px solid transparent; font-size:13.5px; font-weight:700; cursor:pointer; text-decoration:none; font-family:inherit; }
+    .btn-primary { background:#0f766e; color:#fff; }
+    .btn-primary:hover { background:#115e59; }
+    .btn-amber { background:var(--amber); color:#0f172a; }
+    .btn-outline { background:transparent; color:#e2e8f0; border-color:#334155; }
+    .btn-outline:hover { border-color:var(--teal); color:var(--teal); }
+    .score-bar { display:flex; align-items:center; justify-content:space-between; background:#090f1c; border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+    .score-num { font-size:32px; font-weight:900; }
+    .grade-pill { font-size:12.5px; font-weight:800; padding:5px 11px; border-radius:999px; }
+    .issue { border-left:4px solid var(--red); background:#1e1b2e; padding:10px 12px; border-radius:8px; margin-bottom:9px; font-size:13.5px; }
+    .issue.warning { border-left-color:var(--amber); background:#1f1d14; }
+    .issue.info { border-left-color:#38bdf8; background:#102236; }
+    .issue .fix { color:#99f6e4; font-size:12.5px; margin-top:4px; }
+    .just-box { background:#090f1c; border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:8px; font-size:13px; }
+    .just-box strong { color:var(--teal); display:block; margin-bottom:3px; }
+    .cta { background:linear-gradient(135deg,#1e293b 0%,#134e4a 100%); border:2px solid var(--amber); border-radius:14px; padding:18px 20px; }
+    .cta h3 { margin:0 0 6px; color:#fde68a; font-size:17.5px; }
+    .cta p { margin:0 0 12px; font-size:14px; color:#e2e8f0; }
+    .toast { font-size:12.5px; font-weight:700; color:var(--teal); margin-left:6px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>LocalFirst Indie Dev Tools</strong>
+      <nav>
+        <a href="https://wei1212wei.github.io/">🏠 Tools Hub</a>
+        <a href="https://wei1212wei.github.io/chrome-mv3-manifest-checker/" class="active">🔍 MV3 Manifest Checker</a>
+        <a href="https://wei1212wei.github.io/ai-bug-prompt-builder/">🐞 AI Bug Prompt Builder</a>
+        <a href="https://chromewebstore.google.com/detail/aeoneefmlabomggfjonapljhbljdmcfh" target="_blank" rel="noopener">FixPacket (CWS)</a>
+        <a href="https://chromewebstore.google.com/detail/jclkpgodcmhoadkmnmceokpgiacocmod" target="_blank" rel="noopener">PromptSlash (CWS)</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <h1>Chrome Web Store Manifest V3 &amp; "Yellow Argon" Checker</h1>
+      <p>Paste your <code>manifest.json</code> to detect Chrome Web Store rejection triggers before uploading your ZIP — plus auto-generate CWS Privacy Practices justifications and a cleaned manifest. 100% local in your browser.</p>
+      <div class="badges">
+        <span class="badge">🔒 0 Server Uploads (Pure Client-Side)</span>
+        <span class="badge">⚡ Catches Yellow Argon &amp; Broad Hosts</span>
+        <span class="badge">📋 1-Click Privacy Tab Copy + Fixed JSON</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>
+          <span>1. Paste Your manifest.json</span>
+          <span style="font-size:12px;color:var(--muted);">Runs locally on every edit</span>
+        </h2>
+        <textarea id="manifestInput" spellcheck="false" aria-label="Paste manifest.json here"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="loadRiskyBtn">🧪 Load Risky Sample (Yellow Argon)</button>
+          <button type="button" class="btn btn-outline" id="loadCleanBtn">✅ Load Clean MV3 Sample</button>
+          <button type="button" class="btn btn-outline" id="copyFixedBtn">📋 Copy Auto-Cleaned manifest.json</button>
+          <span class="toast" id="copyToast"></span>
+        </div>
+      </section>
+
+      <section>
+        <div class="card">
+          <h2>2. Submission Readiness Audit</h2>
+          <div class="score-bar">
+            <div>
+              <div style="font-size:12px;color:var(--muted);">CWS Readiness Score</div>
+              <div class="score-num" id="scoreNum">100</div>
+            </div>
+            <span class="grade-pill" id="gradePill">READY</span>
+          </div>
+          <div id="issuesList"></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>3. Copy-Paste CWS Privacy Tab Justifications</span>
+            <button type="button" class="btn btn-outline" id="copyJustBtn" style="padding:5px 10px;font-size:12px;">📋 Copy All</button>
+          </h2>
+          <div id="justList"></div>
+        </div>
+
+        <div class="cta">
+          <h3>🚀 Want the Complete CWS-Approved MV3 + Zero-Backend Starter?</h3>
+          <p>
+            Skip days of review loops: grab our <strong>Zero-Backend Indie Shipping Kit</strong> — minimal-permission MV3 starter, zero-backend Gumroad license verifier (<code>node --test</code> verified), CWS preflight CLI + 2026 Playbook, local-first web starter, and <code>AGENTS.md</code> / <code>CLAUDE.md</code> configs (MIT license).
+          </p>
+          <div class="btn-row" style="margin-top:0;">
+            <a class="btn btn-amber" href="https://weiwave3.gumroad.com/l/zero-backend-kit/LAUNCH25" target="_blank" rel="noopener">Get Shipping Kit — $6.75 (25% Off Auto-Applied) →</a>
+            <a class="btn btn-outline" href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener">🎁 Free $0+ Indie Starter Pack</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { SAMPLE_RISKY_MANIFEST, auditManifest } from './manifest-checker.js';
+
+    const CLEAN_SAMPLE = {
+      manifest_version: 3,
+      name: 'Local-First Dev Utility',
+      version: '1.0.0',
+      description: 'Privacy-first Chrome extension that packages bug reports locally with zero backend.',
+      permissions: ['activeTab', 'storage'],
+      host_permissions: ['https://api.gumroad.com/*'],
+      icons: { '16': 'icons/16.png', '48': 'icons/48.png', '128': 'icons/128.png' },
+      action: { default_popup: 'popup.html' }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let lastAudit = null;
+
+    function render() {
+      const res = auditManifest($('manifestInput').value);
+      lastAudit = res;
+
+      $('scoreNum').textContent = `${res.score}/100`;
+      const pill = $('gradePill');
+      pill.textContent = res.grade;
+      if (res.grade === 'READY') {
+        pill.style.background = '#14532d'; pill.style.color = '#86efac';
+        $('scoreNum').style.color = '#4ade80';
+      } else if (res.grade === 'REVIEW_RISK') {
+        pill.style.background = '#78350f'; pill.style.color = '#fde68a';
+        $('scoreNum').style.color = '#fbbf24';
+      } else {
+        pill.style.background = '#7f1d1d'; pill.style.color = '#fecaca';
+        $('scoreNum').style.color = '#f87171';
+      }
+
+      const list = $('issuesList');
+      list.innerHTML = '';
+      if (res.issues.length === 0) {
+        list.innerHTML = '<div class="issue info" style="border-left-color:#4ade80;background:#0f291e;"><strong>✅ No common MV3 rejection triggers found!</strong><div class="fix">Double-check that your store description and Privacy Practices tab match every declared permission 1-to-1.</div></div>';
+      } else {
+        res.issues.forEach((it) => {
+          const div = document.createElement('div');
+          div.className = `issue ${it.severity}`;
+          div.innerHTML = `<strong>[${it.code}]</strong> ${it.message}<div class="fix">→ Fix: ${it.fix}</div>`;
+          list.appendChild(div);
+        });
+      }
+
+      const jList = $('justList');
+      jList.innerHTML = '';
+      if (!res.justifications.length) {
+        jList.innerHTML = '<div class="just-box" style="color:#94a3b8;">No special permissions declared — minimal review friction!</div>';
+      } else {
+        res.justifications.forEach((j) => {
+          const div = document.createElement('div');
+          div.className = 'just-box';
+          div.innerHTML = `<strong>${j.permission}</strong><span>${j.text}</span>`;
+          jList.appendChild(div);
+        });
+      }
+    }
+
+    async function copyText(txt, msg) {
+      try { await navigator.clipboard.writeText(txt); } catch {
+        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      $('copyToast').textContent = msg;
+      setTimeout(() => { $('copyToast').textContent = ''; }, 3000);
+    }
+
+    $('loadRiskyBtn').addEventListener('click', () => {
+      $('manifestInput').value = JSON.stringify(SAMPLE_RISKY_MANIFEST, null, 2);
+      render();
+    });
+    $('loadCleanBtn').addEventListener('click', () => {
+      $('manifestInput').value = JSON.stringify(CLEAN_SAMPLE, null, 2);
+      render();
+    });
+    $('copyFixedBtn').addEventListener('click', () => {
+      if (!lastAudit || !lastAudit.fixedManifest) return;
+      copyText(JSON.stringify(lastAudit.fixedManifest, null, 2), '✅ Copied cleaned manifest.json!');
+    });
+    $('copyJustBtn').addEventListener('click', () => {
+      if (!lastAudit || !lastAudit.justifications.length) return;
+      const text = lastAudit.justifications.map((j) => `${j.permission}:\n${j.text}`).join('\n\n');
+      copyText(text, '✅ Copied all Privacy Tab justifications!');
+    });
+    $('manifestInput').addEventListener('input', render);
+
+    $('manifestInput').value = JSON.stringify(SAMPLE_RISKY_MANIFEST, null, 2);
+    render();
+  </script>
+</body>
+</html>
