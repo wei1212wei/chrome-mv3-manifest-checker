@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wei1212wei.github.io/chrome-mv3-manifest-checker/sitemap.xml
