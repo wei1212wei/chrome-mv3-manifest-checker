@@ -62,13 +62,45 @@
     .cta p { margin:0 0 12px; font-size:14px; color:#e2e8f0; }
     .toast { font-size:12.5px; font-weight:700; color:var(--teal); margin-left:6px; }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What causes Chrome Web Store \"Yellow Argon\" rejections?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Overly broad host_permissions, unused permissions like tabs or scripting, missing activeTab justification, or remotely hosted code are the top triggers for Yellow Argon rejections."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this checker upload my manifest.json file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your manifest.json is parsed and audited strictly inside your browser with zero server uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I check Manifest V3 service worker and CSP issues here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It flags legacy MV2 keys, broad match patterns, sensitive permissions, and missing privacy or store metadata before you submit."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <strong>LocalFirst Indie Dev Tools</strong>
+      <strong>LocalFirst Indie Studio · 30 Free Zero-Backend Tools</strong>
       <nav>
-        <a href="https://wei1212wei.github.io/?lang=en">🏠 Tools Hub</a>
+        <a href="https://wei1212wei.github.io/?lang=en">🏠 All 30 Tools</a>
         <a href="https://wei1212wei.github.io/chrome-mv3-manifest-checker/" class="active">🔍 1. MV3 Checker</a>
         <a href="https://wei1212wei.github.io/chrome-extension-privacy-generator/">📜 2. Privacy Policy</a>
         <a href="https://wei1212wei.github.io/chrome-store-asset-generator/">🖼️ 3. Icons &amp; Promo Tiles</a>
@@ -79,6 +111,7 @@
 
   <div class="wrap">
     <header class="hero">
+      <div style="margin-bottom:10px;"><a href="https://weiwave3.gumroad.com/l/zero-backend-kit/LAUNCH25" target="_blank" rel="noopener" style="display:inline-block;background:rgba(251,191,36,0.14);color:#fde68a;border:1px solid rgba(251,191,36,0.45);font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;text-decoration:none;margin-bottom:10px;">🚀 Zero-Backend Indie &amp; Chrome MV3 Shipping Kit ($6.75 w/ LAUNCH25) →</a></div>
       <h1>Chrome Web Store Manifest V3 &amp; "Yellow Argon" Checker</h1>
       <p>Paste your <code>manifest.json</code> to detect Chrome Web Store rejection triggers before uploading your ZIP — plus auto-generate CWS Privacy Practices justifications and a cleaned manifest. 100% local in your browser.</p>
       <div class="badges">
